@@ -1,7 +1,11 @@
 // Divisão de Gastos — service worker (modo offline)
 // Ao publicar uma nova versão do app, aumente o número abaixo.
-const CACHE = 'divisao-v2-1';
-const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'divisao-v2-2';
+const FILES = [
+  './', './index.html', './style.css', './app.js', './manifest.webmanifest',
+  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
+  './vendor/qrcode/qrcode.min.js'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
